@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <meta name="description" content="Ju-Sweet Cakes - Bolos personalizados (16cm a 24cm), gulabos, donuts, chamussas e sobremesas em Matola, Bairro Trevo, Avenida das Indústrias, Moçambique. Entregas em toda Matola!">
+    <title>Ju-Sweet Cakes | Boutique de Bolos - Matola, Moçambique</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #FFFFFF; color: #1A1A1A; scroll-behavior: smooth; }
+        h1, h2, h3, h4, .logo { font-family: 'Playfair Display', serif; }
+        :root {
+            --cor-primary: #C67B3A;
+            --cor-secondary: #8B4513;
+            --cor-dark: #2C1810;
+            --cor-light: #FDF8F0;
+            --cor-gold: #D4AF37;
+            --cor-gray: #6B7280;
+            --cor-white: #FFFFFF;
+            --whatsapp: #25D366;
+        }
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 40px; }
+        header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+        }
+        nav { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; }
+        .logo { text-decoration: none; }
+        .logo h2 { font-size: 28px; font-weight: 700; color: var(--cor-primary); }
+        .logo p { font-size: 11px; color: var(--cor-gray); letter-spacing: 2px; }
+        .nav-links { display: flex; gap: 40px; list-style: none; }
+        .nav-links a { text-decoration: none; color: var(--cor-dark); font-weight: 500; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--cor-primary); }
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: white;
+            padding: 12px 28px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .btn-whatsapp:hover { background: #128C7E; transform: translateY(-2px); box-shadow: 0 10px 25px rgba(37,211,102,0.3); }
+        .btn-primary {
+            background: var(--cor-primary);
+            color: white;
+            padding: 14px 36px;
+            border-radius: 40px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover { background: var(--cor-secondary); transform: translateY(-2px); }
+        .hero {
+            padding: 140px 0 80px;
+            background: linear-gradient(135deg, var(--cor-light) 0%, #FFFFFF 100%);
+        }
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+        .hero-text { flex: 1; }
+        .hero-text .tag { color: var(--cor-primary); font-size: 14px; letter-spacing: 3px; margin-bottom: 20px; display: block; }
+        .hero-text h1 { font-size: 56px; line-height: 1.2; margin-bottom: 24px; color: var(--cor-dark); }
+        .hero-text h1 span { color: var(--cor-primary); }
+        .hero-text p { font-size: 18px; color: var(--cor-gray); margin-bottom: 32px; }
+        
+        /* Slider Styles */
+        .hero-slider {
+            flex: 1;
+            position: relative;
+            border-radius: 30px;
+            overflow: hidden;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.1);
+        }
+        .slider-container {
+            position: relative;
+            width: 100%;
+            height: 400px;
+        }
+        .slider-image {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            transition: opacity 0.8s ease-in-out;
+            object-fit: cover;
+        }
+        .slider-image.active { opacity: 1; }
+        .slider-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0,0,0,0.5);
+            color: white;
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.3s;
+            z-index: 10;
+        }
+        .slider-btn:hover { background: var(--cor-primary); }
+        .slider-btn.prev { left: 15px; }
+        .slider-btn.next { right: 15px; }
+        .slider-dots {
+            position: absolute;
+            bottom: 15px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 10px;
+            z-index: 10;
+        }
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.5);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .dot.active { background: var(--cor-primary); transform: scale(1.2); }
+        
+        section { padding: 100px 0; }
+        .section-title { text-align: center; font-size: 42px; font-weight: 700; margin-bottom: 16px; color: var(--cor-dark); }
+        .section-title span { color: var(--cor-primary); }
+        .section-sub { text-align: center; color: var(--cor-gray); margin-bottom: 60px; font-size: 18px; max-width: 600px; margin-left: auto; margin-right: auto; }
+        .categoria { margin-bottom: 80px; }
+        .categoria h3 { font-size: 32px; margin-bottom: 40px; padding-left: 20px; border-left: 4px solid var(--cor-primary); }
+        .produtos-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 35px; }
+        .produto-card { background: var(--cor-white); border-radius: 24px; overflow: hidden; transition: all 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .produto-card:hover { transform: translateY(-8px); box-shadow: 0 25px 45px rgba(0,0,0,0.1); }
+        .produto-img { height: 280px; overflow: hidden; position: relative; background: #f8f4f0; }
+        .produto-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+        .produto-card:hover .produto-img img { transform: scale(1.05); }
+        .produto-badge { position: absolute; top: 15px; right: 15px; background: var(--cor-gold); color: var(--cor-dark); padding: 5px 12px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+        .produto-info { padding: 24px; }
+        .produto-info h4 { font-size: 22px; margin-bottom: 8px; color: var(--cor-dark); }
+        .produto-info .tamanho { font-size: 13px; color: var(--cor-gray); margin-bottom: 10px; font-weight: 500; }
+        .produto-info .ingredientes { font-size: 13px; color: var(--cor-gray); margin-bottom: 20px; line-height: 1.6; }
+        .btn-solicitar { background: transparent; border: 2px solid var(--cor-primary); color: var(--cor-primary); padding: 10px 24px; border-radius: 40px; text-decoration: none; font-size: 14px; font-weight: 600; display: inline-block; transition: 0.3s; }
+        .btn-solicitar:hover { background: var(--cor-primary); color: white; }
+        .sobre { background: var(--cor-light); }
+        .sobre-content { display: flex; gap: 60px; align-items: center; flex-wrap: wrap; }
+        .sobre-image { flex: 1; }
+        .sobre-image img { width: 100%; border-radius: 30px; box-shadow: 0 25px 40px rgba(0,0,0,0.1); }
+        .sobre-text { flex: 1; }
+        .sobre-text h3 { font-size: 36px; margin-bottom: 24px; color: var(--cor-dark); }
+        .sobre-text p { margin-bottom: 20px; line-height: 1.7; color: var(--cor-gray); }
+        .stats { display: flex; gap: 30px; margin-top: 30px; flex-wrap: wrap; }
+        .stat-number { font-size: 32px; font-weight: 800; color: var(--cor-primary); }
+        .formulario { background: linear-gradient(135deg, var(--cor-light), #FFFFFF); }
+        .form-container { max-width: 700px; margin: 0 auto; background: var(--cor-white); border-radius: 30px; padding: 45px; box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .form-group { margin-bottom: 24px; }
+        .form-group label { display: block; margin-bottom: 10px; font-weight: 600; color: var(--cor-dark); }
+        .form-group input, .form-group select, .form-group textarea { width: 100%; padding: 14px 18px; border: 1.5px solid #E5E7EB; border-radius: 16px; font-family: 'Inter', sans-serif; transition: 0.3s; }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline: none; border-color: var(--cor-primary); }
+        .localizacao { background: var(--cor-dark); color: white; }
+        .localizacao .section-title { color: white; }
+        .local-info { text-align: center; margin-bottom: 40px; }
+        .local-info p { margin: 15px 0; font-size: 18px; }
+        .local-info i { margin-right: 10px; color: var(--cor-primary); }
+        .mapa-container {
+            width: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .mapa-container iframe {
+            width: 100%;
+            height: 350px;
+            border: none;
+        }
+        footer { background: #1A1A1A; color: #AAA; padding: 50px 0; text-align: center; }
+        .social-links { margin-top: 20px; }
+        .social-links a { color: white; font-size: 20px; margin: 0 12px; transition: 0.3s; }
+        .social-links a:hover { color: var(--cor-primary); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: var(--whatsapp); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; text-decoration: none; box-shadow: 0 5px 20px rgba(0,0,0,0.2); transition: all 0.3s; z-index: 999; }
+        .whatsapp-float:hover { transform: scale(1.1); background: #128C7E; }
+        @media (max-width: 768px) {
+            .container { padding: 0 24px; }
+            .hero-text h1 { font-size: 36px; }
+            .section-title { font-size: 32px; }
+            nav { flex-direction: column; text-align: center; }
+            .nav-links { justify-content: center; gap: 25px; }
+            .form-container { padding: 30px; }
+            section { padding: 60px 0; }
+            .hero { padding: 120px 0 60px; }
+            .slider-container { height: 280px; }
+            .mapa-container iframe { height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+<a href="https://wa.me/258847255388?text=Olá!%20Vi%20o%20site%20e%20quero%20fazer%20um%20pedido." class="whatsapp-float" target="_blank" aria-label="Fale conosco no WhatsApp">
+    <i class="fab fa-whatsapp"></i>
+</a>
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">
+                <h2>Ju-Sweet Cakes</h2>
+                <p>BOUTIQUE DE BOLOS</p>
+            </a>
+            <ul class="nav-links">
+                <li><a href="#home">Início</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#pedido">Pedido</a></li>
+                <li><a href="#localizacao">Localização</a></li>
+            </ul>
+            <a href="https://wa.me/258847255388" class="btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i> Encomendar
+            </a>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <section id="home" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-text">
+                <span class="tag">DESDE 2020</span>
+                <h1>Sabor que encanta, <span>arte que emociona</span></h1>
+                <p>Bolos personalizados (16cm a 24cm), gulabos, donuts, chamussas e sobremesas diversas. Feitos com ingredientes selecionados para uma explosão de sabores inesquecível em Matola, Moçambique.</p>
+                <a href="#produtos" class="btn-primary">Explorar Produtos</a>
+            </div>
+            <div class="hero-slider">
+                <div class="slider-container">
+                    <img src="https://i.imgur.com/eKIGAi0.jpeg" alt="Slide 1" class="slider-image active" loading="lazy">
+                    <img src="https://i.imgur.com/nyksoj6.jpeg" alt="Slide 2" class="slider-image" loading="lazy">
+                    <img src="https://i.imgur.com/PRzfdSo.jpeg" alt="Slide 3" class="slider-image" loading="lazy">
+                    <img src="https://i.imgur.com/rJi1Zqa.jpeg" alt="Slide 4" class="slider-image" loading="lazy">
+                    <img src="https://i.imgur.com/9rdPL9P.png" alt="Slide 5" class="slider-image" loading="lazy">
+                    <button class="slider-btn prev" aria-label="Anterior"><i class="fas fa-chevron-left"></i></button>
+                    <button class="slider-btn next" aria-label="Próximo"><i class="fas fa-chevron-right"></i></button>
+                    <div class="slider-dots">
+                        <span class="dot active"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                        <span class="dot"></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="produtos">
+        <div class="container">
+            <h2 class="section-title">Nossas <span>Criações</span></h2>
+            <p class="section-sub">Sabores artesanais feitos com amor e ingredientes selecionados</p>
+
+            <!-- BOLOS PERSONALIZADOS -->
+            <div class="categoria">
+                <h3>🎂 Bolos Personalizados</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/7Paek0i.png" alt="Bolo de Chocolate Belga" loading="lazy">
+                            <div class="produto-badge">Premium</div>
+                        </div>
+                        <div class="produto-info">
+                            <h4>Chocolate Belga</h4>
+                            <div class="tamanho">📏 Tamanhos: 16cm | 18cm | 20cm | 22cm | 24cm</div>
+                            <div class="ingredientes">🍫 Chocolate belgo 70%, ganache artesanal, camadas cremosas de chocolate</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20o%20Bolo%20Chocolate%20Belga!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/Ws4MD9R.jpeg" alt="Bolo de Coco com Doce de Leite" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Coco com Doce de Leite</h4>
+                            <div class="tamanho">📏 Tamanhos: 16cm | 18cm | 20cm | 22cm | 24cm</div>
+                            <div class="ingredientes">🥥 Coco fresco ralado, doce de leite caseiro, nozes crocantes</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Bolo%20Coco%20Doce%20Leite!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/cfacES9.png" alt="Bolo de Frutas Vermelhas" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Frutas Vermelhas</h4>
+                            <div class="tamanho">📏 Tamanhos: 16cm | 18cm | 20cm | 22cm | 24cm</div>
+                            <div class="ingredientes">🍓 Morango, framboesa, mirtilo, geleia artesanal de frutas vermelhas</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Bolo%20Frutas%20Vermelhas!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- GULABOS -->
+            <div class="categoria">
+                <h3>🍯 Gulabos (Doces Indianos)</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/rJi1Zqa.jpeg" alt="Gulabos" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Gulabos Tradicionais</h4>
+                            <div class="ingredientes">🍯 Bolinhos de massa de leite fritos, embebidos em calda de açúcar</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Gulabos!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DONUTS -->
+            <div class="categoria">
+                <h3>🍩 Donuts Artesanais</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/1T8VkML.png" alt="Donuts" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Donuts Gourmet</h4>
+                            <div class="ingredientes">🍩 Massa fofinha, cobertura de chocolate, granulado colorido e confeitos especiais</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Donuts!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CHAMUSSAS -->
+            <div class="categoria">
+                <h3>🥟 Chamussas Crocantes</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/HYUIvwH.jpeg" alt="Chamussas" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Chamussas</h4>
+                            <div class="ingredientes">🥟 Massa crocante recheada com carne temperada, cebola, alho e especiarias (6 unidades)</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Chamussas!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CUPCAKES GOURMET -->
+            <div class="categoria">
+                <h3>🧁 Cupcakes Gourmet</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/OLuzI0V.png" alt="Cupcake de Baunilha" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Baunilha</h4>
+                            <div class="ingredientes">🍦 Massa fofa de baunilha, buttercream, granulado colorido</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Cupcake%20Baunilha!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/so4NZiW.jpeg" alt="Cupcake de Chocolate" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Chocolate</h4>
+                            <div class="ingredientes">🍫 Massa rica em cacau, cobertura de ganache, granulado</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Cupcake%20Chocolate!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/1bgIRMn.png" alt="Cupcake de Morango" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Morango</h4>
+                            <div class="ingredientes">🍓 Morango fresco, chantilly, calda de frutas vermelhas</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Cupcake%20Morango!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SOBREMESAS DIVERSAS -->
+            <div class="categoria">
+                <h3>🍨 Sobremesas Diversas</h3>
+                <div class="produtos-grid">
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/oWQU5ZE.png" alt="Mousse de Chocolate" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Mousse de Chocolate</h4>
+                            <div class="ingredientes">🍫 Mousse aerada de chocolate belga, raspas de chocolate</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Mousse%20de%20Chocolate!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/NNGGTpu.png" alt="Pudim" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Pudim</h4>
+                            <div class="ingredientes">🍮 Pudim de leite condensado, calda de caramelo caseiro - vários sabores</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Pudim!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/R9u8AHl.png" alt="Cheesecake" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Cheesecake</h4>
+                            <div class="ingredientes">🍰 Cream cheese, base de biscoito, calda de frutas vermelhas</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Cheesecake!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/3ubHjQy.png" alt="Brownie" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Brownie</h4>
+                            <div class="ingredientes">🍫 Chocolate meio amargo, nozes, cobertura de chocolate</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Brownie!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://i.imgur.com/PuQQYvY.png" alt="Doces Finos" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Doces Finos</h4>
+                            <div class="ingredientes">🍬 Brigadeiro, beijinho, cajuzinho, olho de sogra (6 unidades)</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Doces%20Finos!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                    <div class="produto-card">
+                        <div class="produto-img">
+                            <img src="https://www.receiteria.com.br/wp-content/uploads/bolo-no-pote.jpeg" alt="Bolo no Pote" loading="lazy">
+                        </div>
+                        <div class="produto-info">
+                            <h4>Bolo no Pote</h4>
+                            <div class="ingredientes">🍰 Camadas de bolo fofinho com recheio cremoso - diversos sabores</div>
+                            <a href="https://wa.me/258847255388?text=Quero%20Bolo%20no%20Pote!" class="btn-solicitar" target="_blank">Solicitar Orçamento</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="sobre" class="sobre">
+        <div class="container sobre-content">
+            <div class="sobre-image">
+                <img src="https://i.imgur.com/LZA1Aje.jpeg" alt="Nossa confeitaria Ju-Sweet Cakes" loading="lazy">
+            </div>
+            <div class="sobre-text">
+                <h3>Sobre <span style="color: var(--cor-primary);">Nós</span></h3>
+                <p>Somos apaixonados por criar momentos doces e inesquecíveis. A <strong>Ju-Sweet Cakes</strong> nasceu em Matola com o propósito de transformar ingredientes selecionados em verdadeiras obras de arte comestíveis.</p>
+                <p>Cada criação é única, feita sob medida para o seu evento. Trabalhamos com receitas exclusivas e muito amor para garantir uma explosão de sabores em cada mordida.</p>
+                <p><strong>Bolos personalizados (16cm a 24cm), gulabos, donuts, chamussas e sobremesas diversas</strong></p>
+                <div class="stats">
+                    <div class="stat-item"><div class="stat-number">500+</div><p>Bolos entregues</p></div>
+                    <div class="stat-item"><div class="stat-number">200+</div><p>Clientes felizes</p></div>
+                    <div class="stat-item"><div class="stat-number">15+</div><p>Sabores</p></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="pedido" class="formulario">
+        <div class="container">
+            <h2 class="section-title">Pedido <span>Especial</span></h2>
+            <p class="section-sub">Preencha e receba seu orçamento personalizado no WhatsApp</p>
+            <div class="form-container">
+                <form id="formPedido">
+                    <div class="form-group"><label>Seu nome *</label><input type="text" id="nome" required></div>
+                    <div class="form-group"><label>WhatsApp *</label><input type="tel" id="telefone" placeholder="Ex: 84 1232 145" required></div>
+                    <div class="form-group">
+                        <label>Produto *</label>
+                        <select id="produto" required>
+                            <option value="">Selecione...</option>
+                            <option>Bolo Chocolate Belga</option>
+                            <option>Bolo Coco com Doce de Leite</option>
+                            <option>Bolo Frutas Vermelhas</option>
+                            <option>Gulabos</option>
+                            <option>Donuts</option>
+                            <option>Chamussas</option>
+                            <option>Cupcakes</option>
+                            <option>Mousse de Chocolate</option>
+                            <option>Pudim</option>
+                            <option>Bolo no Pote</option>
+                            <option>Cheesecake</option>
+                            <option>Brownie</option>
+                            <option>Doces Finos</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tamanho (para bolos)</label>
+                        <select id="tamanho">
+                            <option value="">Selecione...</option>
+                            <option>16cm</option>
+                            <option>18cm</option>
+                            <option>20cm</option>
+                            <option>22cm</option>
+                            <option>24cm</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Ocasião *</label>
+                        <select id="ocasiao" required>
+                            <option value="">Selecione...</option>
+                            <option>Aniversário</option><option>Batismo</option><option>Casamento</option><option>Evento Empresarial</option><option>Evento Especial</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Data do evento</label><input type="date" id="data"></div>
+                    <div class="form-group"><label>Sabor / Detalhes do pedido</label><textarea id="detalhes" placeholder="Ex: Chocolate Belga, Coco com Doce de Leite, Frutas Vermelhas... ou detalhes da sobremesa"></textarea></div>
+                    <button type="submit" class="btn-primary" style="width:100%">Enviar pelo WhatsApp</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section id="localizacao" class="localizacao">
+        <div class="container">
+            <h2 class="section-title">Nossa <span>Localização</span></h2>
+            <div class="local-info">
+                <p><i class="fas fa-map-marker-alt"></i> <strong>Matola, Bairro Trevo, Avenida das Indústrias</strong>, Moçambique</p>
+                <p><i class="fab fa-whatsapp"></i> WhatsApp: <strong>Encomende aqui mesmo!</strong></p>
+                <p><i class="fas fa-motorcycle"></i> <strong>🏍️ Entregas motorizadas em toda Matola!</strong></p>
+                <p><i class="fas fa-clock"></i> Segunda a Sábado, 8h às 20h</p>
+            </div>
+            <div class="mapa-container">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d14435.467299419931!2d32.458854!3d-25.963313!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1ee708ae8d6c7d73%3A0x8e0f6f6f6f6f6f6f!2sMatola%2C%20Mo%C3%A7ambique!5e0!3m2!1spt!2s!4v1700000000000!5m2!1spt!2s" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <p><strong>Ju-Sweet Cakes</strong> — Boutique de Bolos | Matola, Bairro Trevo, Avenida das Indústrias, Moçambique</p>
+        <p>© 2025 Ju-Sweet Cakes. Todos os direitos reservados.</p>
+        <div class="social-links">
+            <a href="https://wa.me/258847255388" target="_blank"><i class="fab fa-whatsapp"></i></a>
+            <a href="https://www.facebook.com/100016539783663/posts/2056608138233826/" target="_blank"><i class="fab fa-facebook"></i></a>
+            <a href="#" target="_blank"><i class="fab fa-instagram"></i></a>
+        </div>
+    </div>
+</footer>
+
+<script>
+    // Slider automático com 5 imagens
+    const images = document.querySelectorAll('.slider-image');
+    const dots = document.querySelectorAll('.dot');
+    let currentIndex = 0;
+    let interval;
+
+    function showImage(index) {
+        images.forEach(img => img.classList.remove('active'));
+        dots.forEach(dot => dot.classList.remove('active'));
+        images[index].classList.add('active');
+        dots[index].classList.add('active');
+        currentIndex = index;
+    }
+
+    function nextImage() {
+        let newIndex = currentIndex + 1;
+        if (newIndex >= images.length) newIndex = 0;
+        showImage(newIndex);
+    }
+
+    function prevImage() {
+        let newIndex = currentIndex - 1;
+        if (newIndex < 0) newIndex = images.length - 1;
+        showImage(newIndex);
+    }
+
+    function startAutoSlide() {
+        interval = setInterval(nextImage, 5000);
+    }
+
+    function resetAutoSlide() {
+        clearInterval(interval);
+        startAutoSlide();
+    }
+
+    if(document.querySelector('.next')) {
+        document.querySelector('.next').addEventListener('click', () => {
+            nextImage();
+            resetAutoSlide();
+        });
+        document.querySelector('.prev').addEventListener('click', () => {
+            prevImage();
+            resetAutoSlide();
+        });
+    }
+    
+    dots.forEach((dot, i) => {
+        dot.addEventListener('click', () => {
+            showImage(i);
+            resetAutoSlide();
+        });
+    });
+
+    startAutoSlide();
+</script>
+
+<script>
+    document.getElementById('formPedido').addEventListener('submit', function(e) {
+        e.preventDefault();
+        const nome = document.getElementById('nome').value.trim();
+        const telefone = document.getElementById('telefone').value.trim();
+        const produto = document.getElementById('produto').value;
+        const tamanho = document.getElementById('tamanho').value;
+        const ocasiao = document.getElementById('ocasiao').value;
+        const data = document.getElementById('data').value;
+        const detalhes = document.getElementById('detalhes').value.trim();
+        
+        if(!nome || !telefone || !produto || !ocasiao) {
+            alert('Preencha todos os campos obrigatórios!');
+            return;
+        }
+        
+        let msg = `🍰 *PEDIDO JU-SWEET CAKES* 🍰%0A%0A👤 Nome: ${nome}%0A📞 WhatsApp: ${telefone}%0A🎂 Produto: ${produto}`;
+        if(tamanho) msg += `%0A📏 Tamanho: ${tamanho}`;
+        msg += `%0A🎉 Ocasião: ${ocasiao}%0A📅 Data: ${data || 'Não informada'}%0A📝 Detalhes: ${detalhes || 'Sem detalhes'}%0A%0A📍 Matola, Bairro Trevo, Avenida das Indústrias - Moçambique%0A🏍️ Entregamos em toda Matola!`;
+        
+        window.open(`https://wa.me/258847255388?text=${msg}`, '_blank');
+    });
+</script>
+</body>
+</html>
